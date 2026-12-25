@@ -1,46 +1,61 @@
-# Braun
+# Braun 1.4.0
 
-An independent, Braun-inspired console theme that gives Multica boards the feel of a 1970s precision instrument.
+An independent Multica theme inspired by Braun radios and calculators. Warm panels, fine dividers, and small status marks keep busy task boards easy to scan.
 
-[简体中文](README.zh-CN.md) · [Download theme.zip](https://github.com/gooyoung/multica-theme-braun/releases/latest/download/theme.zip)
+[简体中文](README.zh-CN.md) · [Download latest release](https://github.com/gooyoung/multica-theme-braun/releases/latest/download/theme.zip)
 
-| Light · Linen grey and porcelain | Dark · Graphite and charcoal |
+| Light · Warm grey and porcelain | Dark · Graphite and charcoal |
 | --- | --- |
-| ![Braun light mode](screenshots/light.png) | ![Braun dark mode](screenshots/dark.png) |
+| ![Braun light mode](.github/previews/light.webp) | ![Braun dark mode](.github/previews/dark.webp) |
 
 ## Design
 
-The layout follows the front panel of a vintage radio. The outer frame reads as a chassis, the navigation as a control panel, and the main canvas as the work surface. A three-slot grille sits at the centre of the bottom edge. The flat panels and aligned controls leave room for the board and its tasks.
+The frame, control panel and work surface step from warm grey to porcelain in light mode. Dark mode pairs graphite with soft off-white type. The classic rail reverses the current key’s ink and fill. Both sidebars use olive for the current view, with an indicator in the padding to leave room for long names and counts.
 
-Light mode pairs linen grey with a warm porcelain canvas. Dark mode carries the same hierarchy into graphite and charcoal. Small graphite keycaps and softly raised buttons borrow their feel from the Braun ET 66 calculator.
+Board cards keep Multica’s status names and glyphs. A fine line marks work in progress, in review, done or blocked. Members have round avatars and agents have squared outlines. Tabular figures align issue numbers and counts.
 
-![Close-up of the bottom grille in light and dark mode](screenshots/chassis.png)
+| Light board | Dark board |
+| --- | --- |
+| ![Light board](.github/previews/board-light.webp) | ![Dark board](.github/previews/board-dark.webp) |
+
+Inbox and run badges follow Multica’s four tones. Amber calls for a decision or other human action, red marks failure, blue-grey marks running or queued work, and grey marks idle time. The segmented controls take their shallow bevel from Braun ET 66 calculator keys.
+
+| Light controls | Dark controls |
+| --- | --- |
+| ![Light badges and command palette](.github/previews/controls-light.webp) | ![Dark badges and command palette](.github/previews/controls-dark.webp) |
+
+The issue lists use Multica’s static preview template. The Chinese boards and control samples use static examples based on the component styles, with illustrative data.
 
 ## Palette
 
-Neutrals define the structure so the few colour accents carry a clear purpose.
+Brick red identifies primary actions. Olive marks the current view and selected rows. The control accent applies to active tabs, navigation indicators, and enabled switches.
 
 | Role | Light | Dark | Where it appears |
 | --- | --- | --- | --- |
-| Chassis | Linen grey `#D2D1CA` | Graphite `#242627` | Outer frame and navigation rail |
-| Control panel | Ash grey `#ECECE7` | Carbon grey `#2B2C2B` | Secondary navigation and page headers |
-| Work surface | Porcelain `#F3F2ED` | Charcoal `#1D1E1E` | Main canvas |
-| Primary action | Brick red `#A04426` | Brick red `#A04426` | Create and submit buttons |
-| Navigation selection | Pale olive `#E2E2CF` | Deep olive `#485141` | Active items in both navigation levels |
-| Oxide red accent | `#C94C48` | `#ED9691` | Default accent for switches and indicators |
-| Olive green accent | `#5D6D43` | `#AEC596` | Optional accent for the same controls |
+| Chassis | Warm grey `#D8D8D1` | Graphite `#282927` | Outer frame and navigation rail |
+| Control panel | Warm grey `#E8E9E3` | Carbon grey `#292A28` | Secondary navigation and headers |
+| Work surface | Porcelain `#F6F6F2` | Charcoal `#1C1D1C` | Main canvas |
+| Board columns | Warm grey `#E8E9E3` | Dark grey `#222321` | Surface under task cards |
+| Primary action | Brick red `#AE3924` | Brick red `#B13D27` | Create and submit buttons |
+| Navigation selection | Pale olive `#D8DECD` | Deep olive `#404B39` | Current sidebar view |
+| Oxide red accent | `#C43E2C` | `#FF8D76` | Default control accent |
+| Olive green accent | `#5E7143` | `#AEC596` | Optional control accent |
+| In progress | Orange `#A24A28` | Orange `#EFA876` | Status glyphs and card edges |
+| In review | Amber `#75500B` | Amber `#E4BD68` | Status glyphs and card edges |
+| Done | Green `#426539` | Green `#A9C197` | Status glyphs and card edges |
+| Blocked | Red `#A52722` | Red `#EE9689` | Status glyphs and card edges |
 
-Switch between oxide red and olive green under **Settings → Appearance → Theme options → Control accent**.
+Choose oxide red or olive green under **Settings → Appearance → Theme options → Control accent**. Turn **Keycap bevels** off for flat buttons and shortcut keys. **Chassis details** controls the grain, navigation indicator and three-slot grille. The grille appears only in windows at least 901 px wide and 640 px tall.
 
 ## Install
 
-In Multica, open **Settings → Appearance → Make your own theme → Import theme** and select the downloaded ZIP. [Download theme.zip](https://github.com/gooyoung/multica-theme-braun/releases/latest/download/theme.zip)
+In Multica, open **Settings → Appearance → Make your own theme → Import theme** and select `theme.zip`. For this source version, build the ZIP as shown below. [Download latest release](https://github.com/gooyoung/multica-theme-braun/releases/latest/download/theme.zip)
 
-Multica stores themes and options per browser profile. Import the ZIP in each profile where you use Braun. The theme ID is `braun`, and the ZIP includes the CSS and all of its images. Case texture is built in. **Chassis details** are on by default and show the bottom grille in the wide workspace layout. **Keycap bevels** can be adjusted independently.
+Multica stores imported themes and options per browser profile. Import the ZIP in each profile where you use Braun. The theme ID is `braun`, and the ZIP includes the CSS and its textures.
 
 ### Previews in the theme manager
 
-A ZIP import shows a schematic preview in the current appearance mode. The theme store generates screenshots in both modes and adds a Light/Dark switch to its listing. Once Braun is listed, install it from **Settings → Appearance → Manage** for the store entry. If you already imported Braun with the same theme ID, remove that local copy first to install from the store. [Multica theme store guide](https://github.com/multica-ai/multica-themes/blob/main/CONTRIBUTING.md)
+A ZIP import shows a schematic preview in the current appearance mode. The theme store shows screenshots of both modes. Find Braun in **Settings → Appearance → Manage**. Remove any imported copy with the same theme ID before installing from the store. [Multica theme store guide](https://github.com/multica-ai/multica-themes/blob/main/CONTRIBUTING.md)
 
 ## Source
 

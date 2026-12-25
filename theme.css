@@ -1,15 +1,15 @@
-/* Braun: neutral molded panels and colour-coded controls. */
+/* Braun: warm neutral panels, printed labels and functional signal colours. */
 .theme-light,
 .theme-dark {
-  --font-ui: "Avenir Next", "Segoe UI", "Helvetica Neue";
+  --font-ui: "Helvetica Neue", "Inter", "Segoe UI", "Arial";
   --icon-stroke-width: 1.75;
   --radius: 6px;
-  --page-radius: 9px;
+  --page-radius: 8px;
   --rail-item-radius: var(--nav-item-radius);
   --relay-key-ink: #f3f1e8;
   --nav-item-radius: 5px;
-  --nav-item-height: 34px;
-  --nav-item-padding-y: 4px;
+  --nav-item-height: 2rem;
+  --nav-item-padding-y: 0.25rem;
   --button-radius: 5px;
   --button-radius-sm: 4px;
   --input-radius: 4px;
@@ -17,33 +17,55 @@
   --label-radius: 3px;
   --menu-radius: 7px;
   --menu-item-radius: 4px;
-  --dialog-radius: 9px;
+  --dialog-radius: 8px;
   --popover-radius: 7px;
-  --board-column-radius: 7px;
-  --board-card-radius: 5px;
+  --board-column-radius: 8px;
+  --board-card-gap: 0.5rem;
+  --board-card-padding-x: 0.75rem;
+  --board-card-padding-y: 0.75rem;
+  --board-card-hover-background: var(--surface-hover);
+  --board-card-radius: 4px;
+  --board-card-border-color: var(--surface-border);
   --board-card-shadow: none;
   --issue-group-header-radius: 3px;
-  --issue-group-header-height: 33px;
-  --issue-row-height: 38px;
-  --h1-weight: 680;
-  --h2-weight: 650;
+  --issue-group-header-height: 32px;
+  --issue-row-height: 40px;
+  --issue-row-padding-x: 0.75rem;
+  --h1-weight: 600;
+  --h1-letter-spacing: -0.02em;
+  --h2-letter-spacing: -0.012em;
+  --h2-weight: 600;
+  --bold-weight: 600;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--relay-key);
+  --secondary-foreground: var(--foreground);
+  --sidebar: var(--relay-panel);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-border: var(--relay-panel-rule);
+  --sidebar-ring: var(--ring);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--relay-active-key);
+  --sidebar-accent-foreground: var(--foreground);
+  --menu-item-hover-background: var(--relay-active-key);
+  --menu-item-hover-color: var(--foreground);
+  --menu-shadow: var(--floating-shadow);
+  --tooltip-radius: var(--button-radius-sm);
   --nav-item-active-background: var(--relay-active-key);
   --nav-item-active-color: var(--foreground);
   --nav-item-hover-background: var(--relay-key);
-  --rail-item-hover-background: var(--relay-key);
-  --rail-item-active-background: var(--nav-item-active-background);
-  --rail-item-active-color: var(--nav-item-active-color);
+  --rail-item-color: var(--muted-foreground);
   --page-border-color: var(--relay-seam);
   --issue-group-header-background: var(--relay-panel);
-  --issue-group-header-hover-background: var(--surface-hover);
+  --issue-group-header-hover-background: var(--relay-key);
   --board-column-background: var(--relay-panel);
   --issue-row-selected-background: var(--surface-selected);
-  --issue-row-identifier-color: var(--muted-foreground);
-  --button-primary: #a04426;
+  --issue-row-identifier-color: var(--faint-foreground);
   --button-primary-foreground: #fff9f1;
   --button-primary-border: transparent;
   --switch-checked-background: var(--relay-signal);
-  --switch-checked-thumb: var(--brand-foreground);
+  --switch-checked-thumb: var(--primary-foreground);
   --switch-unchecked-background: var(--relay-panel);
   --switch-unchecked-thumb: var(--foreground);
   --switch-border-color: var(--relay-seam);
@@ -53,50 +75,73 @@
   --mention-color: var(--brand);
   --link-decoration: underline;
   --link-underline-offset: 3px;
+  --blockquote-style: normal;
+  --blockquote-border-width: 2px;
+  --blockquote-border-color: var(--relay-seam);
+  --table-header-background: var(--relay-panel);
+  --table-header-weight: 600;
+  --code-background: var(--muted);
+  --code-border-color: var(--border);
+  --code-color: var(--foreground);
+  --code-radius: var(--label-radius);
+  --code-block-border: 1px solid var(--border);
+  --code-keyword: var(--palette-indigo);
+  --code-function: var(--palette-purple);
+  --code-property: var(--warning);
+  --code-type: var(--palette-teal);
+  --code-number: var(--status-in-progress);
+  --code-variable: var(--palette-pink);
+  --code-string: var(--success);
+  --code-deletion: var(--destructive);
+  --code-tag: var(--info);
+  --category: var(--palette-purple);
+  --pr-open: var(--success);
+  --pr-merged: var(--palette-purple);
+  --pr-closed: var(--destructive);
 }
 
 .theme-light {
-  --app-shell: #d2d1ca;
-  --page-canvas: #f3f2ed;
-  --surface: #faf9f5;
-  --surface-raised: #fbfbf8;
-  --surface-hover: #e8e8e3;
-  --surface-selected: #e6e8dd;
-  --surface-border: #c0c0b7;
+  --app-shell: #d8d8d1;
+  --page-canvas: #f6f6f2;
+  --surface: #fcfcf9;
+  --surface-raised: #fffffd;
+  --surface-hover: #edede8;
+  --surface-selected: #e5e9dc;
+  --surface-border: #cecec6;
   --surface-foreground: #262724;
   --surface-selected-foreground: #262724;
   --foreground: #262724;
-  --muted: #eaeae5;
-  --muted-foreground: #494a45;
-  --faint-foreground: #62635d;
+  --muted: #eeeee9;
+  --muted-foreground: #50524c;
+  --faint-foreground: #595c55;
   --primary: #30312e;
   --primary-foreground: #fafaf6;
-  --accent: #e7e7e2;
+  --accent: #e4e5df;
   --accent-foreground: #262724;
-  --border: #d5d5ce;
-  --input: #a6a79f;
+  --border: #dbdcd5;
+  --input: #a7a99f;
   --ring: #4e603d;
-  --sidebar-accent: var(--relay-active-key);
-  --sidebar-accent-foreground: #262724;
+  --relay-rail-hover: #53554f;
+  --button-primary: #ae3924;
   --brand: var(--button-primary);
   --brand-foreground: var(--button-primary-foreground);
-  --relay-signal: #c94c48;
+  --relay-signal: #c43e2c;
   --tooltip: #30312e;
   --tooltip-foreground: #f9f9f5;
-  --success: #4c622f;
+  --success: #426539;
   --info: #3d5a67;
-  --warning: #915020;
-  --destructive: #af2e1b;
+  --warning: #75500b;
+  --destructive: #a52722;
   --label-chip-color: #fcfaf7;
   --status-backlog: #66685f;
-  --status-todo: #3b4b59;
-  --status-in-progress: #9d471f;
-  --status-in-review: #594d65;
-  --status-done: #4e633e;
+  --status-todo: #535b56;
+  --status-in-progress: #a24a28;
+  --status-in-review: var(--warning);
+  --status-done: var(--success);
   --status-cancelled: #696963;
-  --status-blocked: #af2e1b;
-  --priority-high: #9d471f;
-  --priority-urgent: #af2e1b;
+  --status-blocked: var(--destructive);
+  --priority-high: var(--status-in-progress);
+  --priority-urgent: var(--destructive);
   --palette-gray: #635c50;
   --palette-red: #963c32;
   --palette-orange: #894f32;
@@ -108,67 +153,66 @@
   --palette-purple: #674f71;
   --palette-pink: #844d60;
   --surface-shadow: 0 1px 2px rgb(28 30 24 / 0.10);
-  --floating-shadow: 0 2px 0 #a1a29a, 0 10px 20px rgb(26 27 21 / 0.15);
-  --floating-border-color: #a8a9a0;
-  --relay-panel: #ecece7;
-  --relay-panel-rule: #cccdc5;
-  --relay-palette-cursor: #e8e9e2;
-  --relay-seam: #a6a79f;
-  --relay-edge: #9b9c95;
+  --floating-shadow: 0 2px 4px rgb(31 32 25 / 0.06), 0 10px 24px rgb(31 32 25 / 0.09);
+  --floating-border-color: #bbbdb3;
+  --relay-panel: #e8e9e3;
+  --relay-panel-rule: #cfd0c8;
+  --relay-seam: #a7a99f;
+  --relay-edge: #b4b5ab;
   --relay-glint: rgb(255 255 251 / 0.75);
   --relay-dark-edge: rgb(32 34 29 / 0.19);
-  --relay-key: #e1e1db;
-  --relay-active-key: #e2e2cf;
-  --relay-detail: #f6f5f0;
-  --relay-status-lamp: #657747;
+  --relay-key: #dbdcd5;
+  --relay-active-key: #d8decd;
+  --relay-detail: #fafaf7;
+  --relay-selection-mark: #657747;
   --relay-grille-image: url(images/grille-light.png);
-  --relay-lane-tint: 4%;
-  --relay-lane-mark: 58%;
-  --relay-key-face: #3b3a37;
+  --relay-key-face: #373934;
 }
 
 .theme-dark {
-  --app-shell: #242627;
-  --page-canvas: #1d1e1e;
-  --surface: #292b2c;
-  --surface-raised: #303233;
-  --surface-hover: #333536;
-  --surface-selected: #383e36;
-  --surface-border: #505352;
-  --surface-foreground: #efefe9;
-  --surface-selected-foreground: #efefe9;
-  --foreground: #efefe9;
-  --muted: #2d2f30;
-  --muted-foreground: #cbccc6;
-  --faint-foreground: #a8aaa3;
-  --primary: #e9e9e2;
-  --primary-foreground: #262829;
-  --accent: #383a3a;
-  --accent-foreground: #efefe9;
-  --border: #404342;
-  --input: #5a5d5b;
+  --app-shell: #282927;
+  --page-canvas: #1c1d1c;
+  --surface: #2b2c2a;
+  --surface-raised: #343533;
+  --surface-hover: #30312f;
+  --surface-selected: #363e32;
+  --surface-border: #454743;
+  --surface-foreground: #edeee8;
+  --surface-selected-foreground: #edeee8;
+  --foreground: #edeee8;
+  --muted: #30312e;
+  --muted-foreground: #bfc1b8;
+  --faint-foreground: #a6aaa1;
+  --primary: #e9e8de;
+  --primary-foreground: #262724;
+  --accent: #41433e;
+  --accent-foreground: #edeee8;
+  --border: #3d3f3b;
+  --input: #62645e;
   --ring: #c6d5a7;
-  --sidebar-accent: var(--relay-active-key);
-  --sidebar-accent-foreground: #efefe9;
-  --brand: #f3a391;
+  --relay-rail-hover: #bdbfb7;
+  --board-column-background: #222321;
+  --board-card-hover-background: var(--surface-raised);
+  --button-primary: #b13d27;
+  --brand: #f7a18a;
   --brand-foreground: #311c16;
-  --relay-signal: #ed9691;
+  --relay-signal: #ff8d76;
   --tooltip: #e7e8e1;
   --tooltip-foreground: #262726;
-  --success: #b0bf8f;
+  --success: #a9c197;
   --info: #98b8c2;
-  --warning: #eda96d;
-  --destructive: #f29886;
+  --warning: #e4bd68;
+  --destructive: #ee9689;
   --label-chip-color: #252624;
   --status-backlog: #bcbeb6;
-  --status-todo: #a1b7c9;
-  --status-in-progress: #eda96d;
-  --status-in-review: #c8b4d1;
-  --status-done: #aec397;
+  --status-todo: #abb2a9;
+  --status-in-progress: #efa876;
+  --status-in-review: var(--warning);
+  --status-done: var(--success);
   --status-cancelled: #b8b8b2;
-  --status-blocked: #f29886;
-  --priority-high: #eda96d;
-  --priority-urgent: #f29886;
+  --status-blocked: var(--destructive);
+  --priority-high: var(--status-in-progress);
+  --priority-urgent: var(--destructive);
   --palette-gray: #b9b6a4;
   --palette-red: #eda393;
   --palette-orange: #e6b18a;
@@ -180,34 +224,36 @@
   --palette-purple: #ccafd1;
   --palette-pink: #d7a8b7;
   --surface-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
-  --floating-shadow: 0 2px 0 #181919, 0 11px 22px rgb(0 0 0 / 0.37);
-  --floating-border-color: #555855;
-  --relay-panel: #2b2c2b;
-  --relay-panel-rule: #434546;
-  --relay-palette-cursor: #3b3d3c;
-  --relay-seam: #4d504e;
-  --relay-edge: #606360;
+  --floating-shadow: 0 2px 4px rgb(8 9 7 / 0.24), 0 10px 24px rgb(8 9 7 / 0.28);
+  --floating-border-color: #50524d;
+  --relay-panel: #292a28;
+  --relay-panel-rule: #393b37;
+  --relay-seam: #494b46;
+  --relay-edge: #141513;
   --relay-glint: rgb(238 240 230 / 0.14);
   --relay-dark-edge: rgb(0 0 0 / 0.35);
-  --relay-key: #3b3d3c;
-  --relay-active-key: #485141;
-  --relay-detail: #242524;
-  --relay-status-lamp: #b9c997;
+  --relay-key: #3b3d38;
+  --relay-active-key: #404b39;
+  --relay-detail: #222321;
+  --relay-selection-mark: #b9c997;
   --relay-grille-image: url(images/grille-dark.png);
-  --relay-lane-tint: 5%;
-  --relay-lane-mark: 51%;
-  --relay-key-face: #41413c;
+  --relay-key-face: #42443f;
 }
 
 :root.theme-light[data-theme-option-signal="olive"] {
-  --relay-signal: #5d6d43;
+  --relay-signal: #5e7143;
 }
 
 :root.theme-dark[data-theme-option-signal="olive"] {
   --relay-signal: #aec596;
 }
 
-[data-mc="app-rail"] {
+/* Only the classic rail reverses the ink. V1 uses the sidebar fill for
+   its collapsed rail and the cutouts in its active icons. */
+:root [data-mc="app-rail"] {
+  --rail-item-hover-background: var(--relay-rail-hover);
+  --rail-item-active-background: var(--primary);
+  --rail-item-active-color: var(--primary-foreground);
   background-color: var(--app-shell);
 }
 
@@ -215,145 +261,152 @@
   background-color: var(--rail-item-active-background);
   color: var(--rail-item-active-color);
   border-radius: var(--rail-item-radius);
-  font-weight: 670;
+  font-weight: 600;
 }
 
-/* Settings and chat use the shared ListColumn instead of the space sidebar. */
-:is([data-mc="sidebar"], [data-slot="list-column"], [data-slot="list-column-peek"], [data-slot="space-panel-peek"], [data-mc="page-header"]) {
-  background-color: var(--relay-panel);
+:is([data-mc="sidebar"], [data-slot="list-column-peek"], [data-slot="space-panel-peek"], [data-mc="page-header"]) {
+  background-color: var(--sidebar);
+  border-color: var(--sidebar-border);
 }
 
-:is([data-mc="sidebar"], [data-slot="list-column"]) > div,
-[data-mc="page-header"] {
-  border-color: var(--relay-panel-rule);
+/* The expanded V1 navigation paints its own shell inside the sidebar. */
+:root [data-mc="sidebar"][data-state="expanded"] {
+  --app-shell: var(--sidebar);
 }
 
-[data-mc="page-header"] {
-  box-shadow: none;
+[data-mc="sidebar"] [data-mc="panel-section"] h3 {
+  font-weight: 600;
 }
 
-:is([data-mc="sidebar"], [data-slot="list-column"]) [data-mc="panel-section"] h3 {
-  font-weight: 680;
-}
-
-[data-mc="settings-page"] [data-slot="list-column"] a[aria-current="page"] {
+/* Classic rows set data-active. V1 links can have only aria-current. */
+[data-mc="nav-item"]:is([data-active="true"], [aria-current="page"]) {
   background-color: var(--nav-item-active-background);
   color: var(--nav-item-active-color);
-  border-radius: var(--nav-item-radius);
+  font-weight: 600;
 }
 
-:is([data-mc="panel-section"] [data-mc="nav-item"][data-active="true"], [data-mc="settings-page"] [data-slot="list-column"] a[aria-current="page"]) {
-  font-weight: 670;
+/* Paint in the padding so counters, menus and long names never move. */
+:root[data-theme-option-chassis-detail] [data-mc="nav-item"]:is([data-active="true"], [aria-current="page"]) {
+  background-image: radial-gradient(circle, var(--relay-signal) 1.6px, transparent 2.4px);
+  background-repeat: no-repeat;
+  background-size: 8px 8px;
+  background-position: left center;
 }
 
-[data-mc="window-toolbar"],
-[data-mc="tab-bar"] {
+:root[data-theme-option-chassis-detail] [data-mc="nav-item"]:dir(rtl) {
+  background-position: right center;
+}
+
+:is([data-mc="window-toolbar"], [data-mc="tab-bar"]) {
   background-color: var(--app-shell);
   border-color: var(--relay-panel-rule);
 }
 
-:is([data-mc="app-rail"], [data-mc="window-toolbar"], [data-mc="tab-bar"], [data-mc="bottom-bar"]) {
-  --relay-grain-image: url(images/molded-grain.png);
-  background-image: var(--relay-grain-image);
-  background-repeat: repeat;
+[data-slot="tabs-list"][data-variant="line"] > [data-slot="tabs-indicator"] {
+  background-color: var(--relay-signal);
 }
 
+[data-mc="tab"][data-active="true"] {
+  box-shadow: inset 0 -2px var(--relay-signal);
+}
+
+/* Keep the task grid quiet. The app owns row cursor and peek outlines. */
 [data-mc="issue-group-header"] {
   color: var(--foreground);
-  font-weight: 680;
+  font-weight: 600;
+}
+
+:is([data-mc="issue-group-header"] [aria-expanded], [data-mc="inbox-item"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+[data-mc="board-column"] {
+  outline: 1px solid var(--relay-panel-rule);
+  outline-offset: -1px;
+}
+
+[data-mc="board-card"] {
+  border-width: 1px;
+  border-inline-start-color: var(--relay-card-signal, var(--board-card-border-color));
+}
+
+[data-mc="board-card"][data-status="in_progress"] {
+  --relay-card-signal: var(--status-in-progress);
+}
+
+[data-mc="board-card"][data-status="in_review"] {
+  --relay-card-signal: var(--status-in-review);
+}
+
+[data-mc="board-card"][data-status="done"] {
+  --relay-card-signal: var(--status-done);
+}
+
+[data-mc="board-card"][data-status="blocked"] {
+  --relay-card-signal: var(--status-blocked);
+}
+
+:is([data-mc="sidebar"], [data-mc="issue-group-header"], [data-mc="issue-row"],
+    [data-mc="board-column"], [data-mc="issue-detail"], [data-mc="inbox-item"],
+    [data-mc="object-page"]) {
   font-variant-numeric: tabular-nums;
-}
-
-:is([data-mc="board-column"], [data-mc="issue-group-header"]) {
-  --relay-lane-ink: var(--relay-panel-rule);
-  background-color: color-mix(in srgb, var(--relay-lane-ink) var(--relay-lane-tint), var(--relay-panel));
-  box-shadow: inset 0 2px color-mix(in srgb, var(--relay-lane-ink) var(--relay-lane-mark), var(--relay-panel));
-}
-
-/* On deployed boards the heading glyph exposes the status, even on an empty
-   column. Restrict that fallback to the heading so cards in a project or
-   assignee group cannot colour their entire column. */
-:is([data-mc="board-column"][data-status="backlog"], [data-mc="issue-group-header"][data-status="backlog"]),
-[data-mc="board-column"]:not([data-status]):has(> div > div > span > [data-mc="status-icon"].text-status-backlog) {
-  --relay-lane-ink: var(--status-backlog);
-}
-
-:is([data-mc="board-column"][data-status="todo"], [data-mc="issue-group-header"][data-status="todo"]),
-[data-mc="board-column"]:not([data-status]):has(> div > div > span > [data-mc="status-icon"].text-status-todo) {
-  --relay-lane-ink: var(--status-todo);
-}
-
-:is([data-mc="board-column"][data-status="in_progress"], [data-mc="issue-group-header"][data-status="in_progress"]),
-[data-mc="board-column"]:not([data-status]):has(> div > div > span > [data-mc="status-icon"].text-status-in-progress) {
-  --relay-lane-ink: var(--status-in-progress);
-}
-
-:is([data-mc="board-column"][data-status="in_review"], [data-mc="issue-group-header"][data-status="in_review"]),
-[data-mc="board-column"]:not([data-status]):has(> div > div > span > [data-mc="status-icon"].text-status-in-review) {
-  --relay-lane-ink: var(--status-in-review);
-}
-
-:is([data-mc="board-column"][data-status="done"], [data-mc="issue-group-header"][data-status="done"]),
-[data-mc="board-column"]:not([data-status]):has(> div > div > span > [data-mc="status-icon"].text-status-done) {
-  --relay-lane-ink: var(--status-done);
-}
-
-:is([data-mc="board-column"][data-status="blocked"], [data-mc="issue-group-header"][data-status="blocked"]),
-[data-mc="board-column"]:not([data-status]):has(> div > div > span > [data-mc="status-icon"].text-status-blocked) {
-  --relay-lane-ink: var(--status-blocked);
-}
-
-:is([data-mc="board-column"][data-status="cancelled"], [data-mc="issue-group-header"][data-status="cancelled"]),
-[data-mc="board-column"]:not([data-status]):has(> div > div > span > [data-mc="status-icon"].text-status-cancelled) {
-  --relay-lane-ink: var(--status-cancelled);
-}
-
-[data-mc="issue-group-header"]:hover {
-  background-color: color-mix(in srgb, var(--relay-lane-ink) var(--relay-lane-tint), var(--surface-hover));
 }
 
 [data-mc="issue-row"] {
-  box-shadow: inset 0 -1px color-mix(in srgb, var(--border) 60%, transparent);
-  font-variant-numeric: tabular-nums;
+  border-block-end: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
 }
 
-:is([data-mc="issue-row"][data-selected="true"], [data-mc="inbox-item"][data-selected="true"]) {
+:is([data-mc="issue-row"], [data-mc="inbox-item"])[data-selected="true"] {
   background-color: var(--surface-selected);
   color: var(--surface-selected-foreground);
-  box-shadow: inset 2px 0 var(--relay-status-lamp), inset 0 -1px var(--relay-seam);
+  box-shadow: inset 1px 0 var(--relay-selection-mark);
 }
 
-[data-mc="command-palette"] [data-mc="palette-item"] {
-  background-color: transparent;
-  box-shadow: none;
+[data-mc="command-palette"] [data-mc="palette-item"][data-selected]:not([data-selected="false"]) {
+  background-color: var(--menu-item-hover-background);
+  box-shadow: inset 1px 0 var(--relay-selection-mark);
 }
 
-[data-mc="command-palette"] [data-mc="palette-item"][data-selected="true"] {
-  background-color: var(--relay-palette-cursor);
+/* Keep the same footprint for text badges and compact icon-only badges.
+   Use an opaque tint so a selected inbox row cannot dull a warning. */
+:is([data-mc="attention-stage"], [data-mc="pending-decision-pill"]) {
+  border-radius: var(--label-radius);
+  background-color: color-mix(in srgb, currentColor 10%, var(--surface));
+  font-weight: 600;
 }
 
-:root[data-theme-option-keycap-relief] [data-slot="kbd"] {
-  background-color: var(--relay-key-face);
-  color: var(--relay-key-ink);
-  border-color: transparent;
-  box-shadow: inset 0 1px var(--relay-glint), inset 0 -2px var(--relay-dark-edge);
+:is([data-mc="pending-decision-pill"], [data-mc="attention-stage"][data-tone="warning"]) {
+  color: var(--warning);
 }
 
-/* A shortcut printed on a primary key uses that key's own ink. */
-[data-slot="button"][data-variant="default"] [data-slot="shortcut-keycaps"] [data-slot="kbd"] {
-  background-color: transparent;
-  color: inherit;
-  border-color: color-mix(in srgb, currentColor 36%, transparent);
-  box-shadow: none;
+[data-mc="attention-stage"][data-tone="critical"] {
+  color: var(--destructive);
 }
 
+[data-mc="attention-stage"][data-tone="progress"] {
+  color: var(--info);
+}
+
+[data-mc="attention-stage"][data-tone="quiet"] {
+  color: var(--muted-foreground);
+  background-color: var(--muted);
+  font-weight: 500;
+}
+
+[data-mc="unread-dot"] {
+  background-color: var(--brand);
+}
+
+/* Outline labels already supply their dot. A property button supplies
+   its own frame, so the label inside it needs only the dot and name. */
 [data-mc="label-chip"] {
+  border-radius: var(--label-radius);
   background-color: transparent;
   color: var(--foreground);
-  box-shadow: inset 0 0 0 1px var(--border);
 }
 
-[data-mc="label-chip"]::before {
+[data-mc="label-chip"]:not([data-variant="outline"])::before {
   content: "";
   flex: none;
   width: 6px;
@@ -362,16 +415,32 @@
   background-color: var(--label-color);
 }
 
+[data-mc="board-card"] [data-mc="label-chip"][data-variant="fill"] {
+  padding-inline: 4px;
+  gap: 6px;
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+[data-mc="pill-button"] [data-mc="label-chip"] {
+  padding-inline: 0;
+  border-width: 0;
+}
+
+[data-mc="avatar"][data-type="agent"] {
+  border-radius: 22%;
+  outline: 1px solid var(--relay-seam);
+  outline-offset: -1px;
+}
+
 [data-mc="issue-detail"] {
   background-color: var(--relay-detail);
 }
 
-[data-mc="issue-detail"] [data-mc="page-header"] {
-  font-variant-numeric: tabular-nums;
-}
-
+[data-mc="issue-title"],
 [data-mc="issue-title"] :is([role="button"], [contenteditable="true"]) {
-  font-weight: 650;
+  font-weight: 600;
+  letter-spacing: var(--h1-letter-spacing);
   overflow-wrap: anywhere;
 }
 
@@ -381,80 +450,89 @@
   outline-offset: 3px;
 }
 
-[data-mc="issue-activity"] h2 {
-  font-weight: 680;
-}
-
 :is([data-mc="comment-composer"], [data-mc="chat-input"]) {
-  border-radius: var(--input-radius);
-  box-shadow: inset 0 1px 3px var(--relay-dark-edge), 0 0 0 1px var(--surface-border);
+  border-radius: var(--card-radius);
 }
 
-:is([data-mc="comment"][data-author-type="agent"], [data-mc="chat-bubble"]) {
-  background-color: var(--muted);
-  box-shadow: inset 0 1px var(--relay-glint);
-}
-
-[data-mc="board-card"] {
-  --board-card-border-color: var(--relay-seam);
-}
-
-[data-mc="unread-dot"] {
-  background-color: var(--destructive);
-  box-shadow: inset 0 1px var(--relay-glint), 0 0 0 1px var(--relay-dark-edge);
-}
-
-:is([data-slot="input"], [data-slot="select-trigger"], [data-slot="kbd"]) {
-  border-color: var(--relay-seam);
-}
-
-[data-mc="tab"][data-active="true"] {
-  box-shadow: inset 0 -2px var(--relay-signal);
-}
-
-:root[data-theme-option-keycap-relief] [data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"], [data-variant="brand"]) {
-  box-shadow: inset 0 1px var(--relay-glint), inset 0 -1px var(--relay-dark-edge), 0 1px 2px var(--relay-dark-edge);
-}
-
-:root[data-theme-option-keycap-relief] :is([data-mc="app-rail"] [aria-current="page"], [data-mc="nav-item"][data-active="true"], [data-mc="settings-page"] [data-slot="list-column"] a[aria-current="page"]) {
-  box-shadow: inset 0 -1px var(--relay-dark-edge);
-}
-
-:root[data-theme-option-keycap-relief] [data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"], [data-variant="brand"]):active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
-  box-shadow: inset 0 2px 4px var(--relay-dark-edge);
-}
-
-:root[data-theme-option-keycap-relief] [data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"], [data-variant="brand"]):focus-visible {
+:is([data-mc="comment-composer"], [data-mc="chat-input"]):not([aria-disabled="true"]):focus-within {
   outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
-:root[data-theme-option-keycap-relief] [data-mc="page-header"] [data-slot="button"][data-variant="ghost"]:is([data-size="icon-sm"], [data-size="icon-xs"]) {
-  border-radius: 50%;
+[data-mc="chat-bubble"] {
+  background-color: var(--relay-panel);
 }
 
-:root[data-theme-option-keycap-relief] [data-mc="page-header"] [data-slot="button"][data-variant="ghost"]:is([data-size="icon-sm"], [data-size="icon-xs"]):is(:hover, [aria-expanded="true"]) {
+[data-mc="comment"][data-author-type="agent"] {
+  background-color: var(--muted);
+}
+
+/* A recessed track and a single raised key, with no change to motion. */
+:is([data-mc="segmented-toggle"], [data-slot="tabs-list"][data-variant="default"]) {
+  background-color: var(--relay-key);
+  border-radius: var(--button-radius);
+}
+
+:is([data-mc="segmented-toggle-indicator"], [data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-indicator"]) {
+  background-color: var(--surface);
+  border-radius: var(--label-radius);
+  box-shadow: none;
+}
+
+:is([data-mc="pill-button"], [data-mc="assignee-chip"]) {
+  border-radius: var(--button-radius-sm);
+}
+
+[data-mc="assignee-chip"][data-selected="true"] {
   background-color: var(--relay-active-key);
+  color: var(--foreground);
 }
 
-:root[data-theme-option-chassis-detail] [data-mc="nav-item"][data-active="true"]::after {
-  content: "";
-  flex: none;
-  width: 5px;
-  height: 5px;
-  margin-inline-start: auto;
-  border-radius: 50%;
-  background-color: var(--relay-signal);
-  box-shadow: inset 0 1px var(--relay-glint), 0 0 0 1px var(--relay-dark-edge);
+:root[data-theme-option-keycap-relief] [data-slot="kbd"] {
+  background-color: var(--relay-key-face);
+  color: var(--relay-key-ink);
+  border-color: transparent;
+  box-shadow: inset 0 1px var(--relay-glint), inset 0 -2px var(--relay-dark-edge);
 }
 
-@media (min-width: 768px) {
+:root [data-slot="button"]:is([data-variant="default"], [data-variant="brand"]) [data-slot="kbd"] {
+  background-color: transparent;
+  color: inherit;
+  border-color: color-mix(in srgb, currentColor 36%, transparent);
+  box-shadow: none;
+}
+
+:root[data-theme-option-keycap-relief] :is(
+  [data-mc="segmented-toggle-indicator"],
+  [data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-indicator"],
+  [data-mc="app-rail"] [aria-current="page"],
+  [data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"], [data-variant="brand"]):not([aria-invalid="true"])
+) {
+  box-shadow: inset 0 1px color-mix(in srgb, var(--relay-glint) 45%, transparent), inset 0 -1px var(--relay-dark-edge);
+}
+
+:root[data-theme-option-keycap-relief] [data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"], [data-variant="brand"]):active:not(:disabled, [data-disabled], [aria-disabled="true"], [aria-invalid="true"]) {
+  box-shadow: inset 0 1px 2px var(--relay-dark-edge);
+}
+
+/* The frame texture, page lip and grille share one off switch. */
+:root[data-theme-option-chassis-detail] :is([data-mc="app-rail"], [data-mc="window-toolbar"], [data-mc="tab-bar"], [data-mc="bottom-bar"]) {
+  --relay-grain-image: url(images/molded-grain.png);
+  background-image: var(--relay-grain-image);
+  background-repeat: repeat;
+}
+
+/* V1 switches to a sheet below 901px. Leave compact canvases edge-to-edge. */
+@media (min-width: 901px) {
   :root[data-theme-option-chassis-detail] [data-mc="page"] {
     margin-block-start: 6px;
     margin-inline-end: 8px;
-    --page-shadow: 0 2px 0 var(--relay-edge), 0 4px 6px var(--relay-dark-edge);
+    border-radius: var(--page-radius);
+    --page-shadow: 0 2px 0 var(--relay-edge);
   }
+}
 
+@media (min-width: 901px) and (min-height: 640px) {
   :root[data-theme-option-chassis-detail] [data-mc="bottom-bar"] {
     background-image: var(--relay-grille-image), var(--relay-grain-image);
     background-size: 128px 12px, auto;
@@ -462,19 +540,18 @@
     background-repeat: no-repeat, repeat;
   }
 
-  /* Some workspace shells have no status bar. Leave room under the card and
-     paint the same bundled grille on its column, clear of app controls. */
-  :root[data-theme-option-chassis-detail]
-  [data-slot="sidebar-wrapper"]:has(> [data-mc="app-rail"])
-  > div:has(> :is([data-slot="app-shell-card"], [data-slot="main-canvas"])):not(:has(> [data-mc="bottom-bar"])) {
-    --relay-grille-strip: 28px;
+  /* Web and desktop both place the canvas column next to the rail or
+     V1 sidebar. Only reserve space when there is no footer to paint. */
+  :root[data-theme-option-chassis-detail] :is([data-mc="app-rail"], [data-mc="sidebar"])
+    ~ div:has(> [data-mc="page"]):not(:has(> [data-mc="bottom-bar"])) {
+    --relay-bottom-gap: 24px;
     background-image: var(--relay-grille-image);
     background-size: 128px 12px;
-    background-position: center bottom 8px;
+    background-position: center bottom 6px;
     background-repeat: no-repeat;
   }
 
-  :root[data-theme-option-chassis-detail] [data-mc="page"]:is([data-slot="app-shell-card"], [data-slot="main-canvas"]) {
-    margin-block-end: var(--relay-grille-strip, 0px);
+  :root[data-theme-option-chassis-detail] [data-mc="page"] {
+    margin-block-end: var(--relay-bottom-gap, 0px);
   }
 }
